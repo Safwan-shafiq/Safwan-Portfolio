@@ -1,0 +1,456 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* =========================================================================
+   RAW DESIGN TOKENS — "Studio Light"
+   A print-and-daylight identity: warm paper surfaces, a single ink for
+   type, one considered accent (indigo) used sparingly. Dark mode is a
+   quiet, low-glare studio-at-night version of the same system rather
+   than a separate "cinematic" palette — same relationships, re-lit.
+   ========================================================================= */
+:root {
+  /* Surface scale */
+  --paper: #f7f6f2;
+  --paper-raised: #ffffff;
+  --paper-sunken: #edebe3;
+
+  /* Ink scale */
+  --ink: #16150f;
+  --ink-dim: #6b675e;
+  --ink-faint: #a29d8f;
+
+  /* Accent — one hue, used deliberately */
+  --accent: #3d3aef;
+  --accent-strong: #2c29c9;
+  --accent-soft: rgba(61, 58, 239, 0.1);
+
+  /* Structure */
+  --line: rgba(22, 21, 15, 0.1);
+  --line-strong: rgba(22, 21, 15, 0.18);
+
+  /* Radius — generous, considered curvature */
+  --radius: 1.375rem;
+
+  /* Elevation — soft, diffused, daylight shadows */
+  --shadow-soft: 0 1px 1px rgba(22, 21, 15, 0.03), 0 20px 44px -28px rgba(22, 21, 15, 0.28);
+  --shadow-lifted: 0 30px 70px -24px rgba(22, 21, 15, 0.32);
+  --shadow-accent: 0 18px 40px -18px rgba(61, 58, 239, 0.35);
+}
+
+/* =========================================================================
+   DARK THEME
+   The same relationships re-lit for low ambient light: near-black paper,
+   soft off-white ink, the same accent lifted slightly for contrast.
+   Applied via a `.dark` class on <html>, set by the no-flash init script
+   in app/layout.tsx before first paint.
+   ========================================================================= */
+html.dark {
+  --paper: #131211;
+  --paper-raised: #1b1a17;
+  --paper-sunken: #0d0c0b;
+
+  --ink: #f3f1ea;
+  --ink-dim: #a6a196;
+  --ink-faint: #6d6a60;
+
+  --accent: #8583ff;
+  --accent-strong: #a3a1ff;
+  --accent-soft: rgba(133, 131, 255, 0.14);
+
+  --line: rgba(243, 241, 234, 0.1);
+  --line-strong: rgba(243, 241, 234, 0.18);
+
+  --shadow-soft: 0 1px 1px rgba(0, 0, 0, 0.2), 0 20px 44px -26px rgba(0, 0, 0, 0.6);
+  --shadow-lifted: 0 30px 70px -20px rgba(0, 0, 0, 0.65);
+  --shadow-accent: 0 18px 40px -16px rgba(133, 131, 255, 0.4);
+}
+
+/* Smooth, page-wide cross-fade when the theme switches — every element
+   that reads a token through var(--background)/var(--foreground)/etc.
+   animates to the new value together, rather than each component's own
+   hover-transition speed making the switch look like a ragged wipe.
+   Scoped to color-adjacent properties only, so layout/animation timing
+   is untouched. Lives on html.light/dark rather than a bare "*" selector
+   so it only applies once a theme class is present — i.e. never during
+   the pre-hydration first paint. */
+html.light *,
+html.dark * {
+  transition-property: background-color, border-color, color, fill, stroke,
+    box-shadow;
+  transition-duration: 0.45s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================================================
+   SHADCN/UI SEMANTIC TOKENS
+   Standard component-role naming (background/foreground/primary/card/etc.)
+   so shadcn/ui and Aceternity/Magic UI patterns compose correctly without
+   modification — values are drawn from the raw tokens above, not
+   shadcn's own defaults.
+   ========================================================================= */
+:root {
+  --background: var(--paper);
+  --foreground: var(--ink);
+
+  --card: var(--paper-raised);
+  --card-foreground: var(--ink);
+
+  --popover: var(--paper-raised);
+  --popover-foreground: var(--ink);
+
+  --primary: var(--accent);
+  --primary-foreground: #ffffff;
+
+  --secondary: var(--paper-sunken);
+  --secondary-foreground: var(--ink);
+
+  --muted: var(--paper-sunken);
+  --muted-foreground: var(--ink-dim);
+
+  --accent-role: var(--accent-soft);
+  --accent-role-foreground: var(--accent-strong);
+
+  --destructive: #c4432f;
+  --destructive-foreground: #ffffff;
+
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--accent);
+
+  --chart-1: var(--accent);
+  --chart-2: var(--ink);
+  --chart-3: var(--ink-dim);
+  --chart-4: var(--line-strong);
+  --chart-5: var(--ink-faint);
+}
+
+/* =========================================================================
+   TAILWIND THEME MAPPING (v4 CSS-first config)
+   Exposes every token above as a Tailwind utility (bg-background,
+   text-muted-foreground, bg-paper-raised, text-accent, font-display, etc.)
+   ========================================================================= */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-role);
+  --color-accent-foreground: var(--accent-role-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Raw palette, exposed directly (bg-paper-raised, text-ink-dim, etc.) */
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent-brand: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 10px);
+  --radius-2xl: calc(var(--radius) + 20px);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lifted: var(--shadow-lifted);
+  --shadow-accent: var(--shadow-accent);
+
+  /* Type roles — set by app/fonts.ts via CSS variables on <html> */
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+/* =========================================================================
+   BASE STYLES
+   ========================================================================= */
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background: var(--color-accent-brand);
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-paper-sunken);
+    border-radius: 999px;
+    border: 2px solid var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-line-strong);
+  }
+}
+
+/* =========================================================================
+   CUSTOM KEYFRAMES
+   Tailwind v4 has no config file — utilities referencing these keyframes
+   are defined here directly.
+   ========================================================================= */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-char] {
+    opacity: 0;
+  }
+}
+
+@keyframes loading-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(150%);
+  }
+  100% {
+    transform: translateX(150%);
+  }
+}
+
+/* =========================================================================
+   SIGNATURE LAYER — "Studio Light"
+   The identity's one recurring motif: soft, directional daylight. Two
+   large, very slow, very soft light fields drift behind the hero (never
+   a grid, never a HUD) and a gentle glass-like sheen sits on raised
+   surfaces. Everything else stays quiet on purpose. Every animated
+   utility degrades via the reduced-motion block at the bottom of this
+   file.
+   ========================================================================= */
+
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-3%, -4%, 0) scale(1);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes underline-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-drift-a {
+  animation: drift-a 24s ease-in-out infinite;
+}
+.animate-drift-b {
+  animation: drift-b 28s ease-in-out infinite;
+}
+.animate-float-gentle {
+  animation: float-gentle 8s ease-in-out infinite;
+}
+
+/* Highlight mark — the hero's signature accent: a soft underline stroke
+   drawn beneath one phrase, like a considered pen mark on paper. Used
+   once, never as a repeating pattern. */
+.highlight-mark {
+  position: relative;
+}
+.highlight-mark::after {
+  content: "";
+  position: absolute;
+  left: -0.02em;
+  right: -0.02em;
+  bottom: 0.06em;
+  height: 0.16em;
+  background: var(--color-accent-soft);
+  border-radius: 0.1em;
+  z-index: -1;
+  transform-origin: left center;
+  animation: underline-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.1s both;
+}
+
+/* Quiet hover-underline for inline text links / nav items */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Elevated hover lift used by cards/panels for a sense of physical depth —
+   paired with the soft daylight shadow tokens, not a colored glow. */
+.lift-on-hover {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease,
+    border-color 0.5s ease;
+}
+.lift-on-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lifted);
+}
+
+/* Glass sheen — a faint diagonal highlight across raised panels, like
+   light catching a matte surface. Static, not animated; reinforces
+   material quality without motion. */
+.glass-sheen {
+  position: relative;
+  isolation: isolate;
+}
+.glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0) 30%
+  );
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 1;
+}
+html.dark .glass-sheen::before {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0) 30%
+  );
+}
+
+/* =========================================================================
+   MOTION
+   Global reduced-motion contract — every animation added anywhere must
+   degrade through this rule, not a bespoke media query per component.
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-drift-a,
+  .animate-drift-b,
+  .animate-float-gentle {
+    animation: none !important;
+    transform: none !important;
+  }
+  .highlight-mark::after {
+    animation: none !important;
+    transform: scaleX(1) !important;
+  }
+}
