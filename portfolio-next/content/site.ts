@@ -1,22 +1,19 @@
 export const siteConfig = {
-  name: "Maya Chen",
-  role: "Full-Stack Engineer & Product Designer",
-  tagline: "I design and build products end to end — interface, system, and code.",
+  name: "Muhammad Safwan Shafique",
+  role: "Agentic AI Developer",
+  tagline: "I build AI agents, chatbots, automation workflows, and web applications that solve real problems.",
   description:
-    "Portfolio of Maya Chen, a full-stack engineer and product designer working across web, design systems, and motion.",
-  url: "https://mayachen.dev",
-  email: "hello@mayachen.dev",
-  location: "Available worldwide · Remote",
-  availability: "Open to select freelance & full-time roles",
+    "Portfolio of Muhammad Safwan Shafique, an Agentic AI developer and BS Artificial Intelligence student at UMT Lahore building AI agents, chatbots, automation, and web applications.",
+  url: "https://github.com/Safwan-shafiq",
+  email: "safwanshafiq123@gmail.com",
+  location: "Lahore, Pakistan",
+  availability: "Open to freelance projects & collaboration",
   // No resume on file yet — "#" is a safe no-op (scrolls to top, never
   // 404s) rather than a link to a file that doesn't exist. Point this at
   // a real PDF path (e.g. "/resume.pdf") once one is added to /public.
   resumeHref: "#",
   social: [
-    { label: "GitHub", href: "https://github.com/mayachen" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/mayachen" },
-    { label: "X", href: "https://x.com/mayachen" },
-    { label: "Read.cv", href: "https://read.cv/mayachen" },
+    { label: "GitHub", href: "https://github.com/Safwan-shafiq" },
   ],
   nav: [
     { label: "Work", href: "#work" },
