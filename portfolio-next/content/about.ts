@@ -1,52 +1,52 @@
 export const approachSteps = [
   {
     index: "01",
-    title: "Discover",
+    title: "Understand",
     description:
-      "Start from the problem, not the pixels — user goals, technical constraints, and business context before any UI exists.",
+      "Start from the real problem — who it is for, what is repetitive or painful, and what a useful result actually looks like.",
   },
   {
     index: "02",
-    title: "Design",
+    title: "Build",
     description:
-      "Systemic thinking over one-off screens: tokens, components, and states designed to scale past the first release.",
+      "Build a working version early. Learning happens while building, not before starting.",
   },
   {
     index: "03",
-    title: "Build",
+    title: "Automate",
     description:
-      "Ship production-grade code from day one — typed, tested where it matters, and instrumented to learn from real usage.",
+      "Connect AI agents, APIs, and workflows so the system does the repetitive work reliably.",
   },
   {
     index: "04",
     title: "Refine",
     description:
-      "Measure, iterate, and cut what doesn't earn its place. The first version is a draft, not the destination.",
+      "Test with real use, fix what breaks, improve the presentation, and ship it where people can actually see it.",
   },
 ] as const;
 
 export const bio = [
-  "I'm a full-stack engineer and product designer who works across the whole stack — from interface and interaction design down to infrastructure.",
-  "Over the last several years I've led design-engineering for early-stage products and design systems for larger teams, usually landing where design and engineering meet and most tools fall short.",
-  "Outside of client and product work, I write about interface craft and contribute to a handful of open-source design tooling projects.",
+  "I'm Muhammad Safwan Shafique, an Agentic AI developer from Burewala, now based in Lahore, Pakistan. I'm studying BS Artificial Intelligence at UMT Lahore and Agentic & Robotic AI through PIAIC/Panaversity.",
+  "A year ago I could barely use a laptop properly. Since then I've learned C++ and Python, backend and API development, databases, and moved into AI agents, chatbots, and automation with LangChain, LangGraph, and n8n.",
+  "I learn by building. My projects include an AI chatbot agent, a hotel booking and management web app, interactive websites, and this portfolio — and I'm open to freelance projects and collaboration.",
 ];
 
 export const skills = [
+  "Python",
+  "Agentic AI",
+  "LangChain / LangGraph",
+  "n8n Automation",
+  "AI Chatbots",
+  "FastAPI / Django",
+  "REST APIs",
   "TypeScript",
   "React / Next.js",
-  "Node.js",
-  "PostgreSQL",
-  "Design Systems",
-  "Figma",
-  "Motion Design",
-  "WebGL / Three.js",
-  "GraphQL",
   "Tailwind CSS",
 ] as const;
 
 export const timeline = [
-  { year: "2024 — Now", role: "Independent", org: "Full-stack contract & product work" },
-  { year: "2022 — 2024", role: "Senior Product Engineer", org: "Series B startup" },
-  { year: "2020 — 2022", role: "Design Engineer", org: "Design systems team, mid-size SaaS" },
-  { year: "2018 — 2020", role: "Frontend Engineer", org: "Digital product studio" },
+  { year: "2026 — Now", role: "BS Artificial Intelligence", org: "UMT Lahore" },
+  { year: "2025 — Now", role: "Agentic & Robotic AI", org: "PIAIC / Panaversity" },
+  { year: "2025", role: "ICS — Computer Science", org: "Superior College, Burewala" },
+  { year: "2023", role: "Matric", org: "Burewala, Pakistan" },
 ] as const;
